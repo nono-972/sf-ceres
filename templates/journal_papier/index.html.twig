@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}JournalPapier index{% endblock %}
+
+{% block body %}
+    <h1>Journal Papier</h1>
+
+    <table class="table">
+        <tbody>
+        {% for journal_papier in journal_papiers %}
+            <tr>
+                <td>{{ journal_papier.id }}</td>
+                <td>{{ journal_papier.titre }}</td>
+                <td>{{ journal_papier.DateDeSortie ? journal_papier.DateDeSortie|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ journal_papier.description }}</td>
+                <td>
+                    <a href="{{ path('app_journal_papier_show', {'id': journal_papier.id}) }}">show</a>
+                    <a href="{{ path('app_journal_papier_edit', {'id': journal_papier.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_journal_papier_new') }}">Create new</a>
+{% endblock %}

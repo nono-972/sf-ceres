@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}JournalPapier{% endblock %}
+
+{% block body %}
+    <h1>JournalPapier</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ journal_papier.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ journal_papier.titre }}</td>
+            </tr>
+            <tr>
+                <th>DateDeSortie</th>
+                <td>{{ journal_papier.DateDeSortie ? journal_papier.DateDeSortie|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ journal_papier.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_journal_papier_index') }}">back to list</a>
+
+    <a href="{{ path('app_journal_papier_edit', {'id': journal_papier.id}) }}">edit</a>
+
+    {{ include('journal_papier/_delete_form.html.twig') }}
+{% endblock %}

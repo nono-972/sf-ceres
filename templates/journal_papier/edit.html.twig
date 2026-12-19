@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit JournalPapier{% endblock %}
+
+{% block body %}
+    <h1>Edit JournalPapier</h1>
+
+    {{ include('journal_papier/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_journal_papier_index') }}">back to list</a>
+
+    {{ include('journal_papier/_delete_form.html.twig') }}
+{% endblock %}

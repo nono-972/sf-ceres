@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body %}
+
+{% include "partials/header.html.twig" %}
+
+<div class="example-wrapper">
+    <h1>Bienvenue {{ app.user.username|default('invité') }} sur le site du CERES</h1>
+
+    <p>Vous êtes sur la page d'accueil du site du CERES.</p>
+
+    <H2>Qu'est-ce que le CERES ?</H2>
+    <p>Le CERES est le Cercle d'Étudiants pour la recherche sur l'Eveil Scientifique. Salut à toi jeune 201! Mais dis-moi Jamy. Qu'est-ce que c'est CERES ? C'est l'endroit où tu vas pouvoir apprendre et partager ton savoir : en effet, c'est l'association de vulgarisation scientifique de l'ecole. On y organise des conférences avec des acteurs clés du monde scientifique, mais aussi des projets de podcasts, vidéos ... l'asso possède aussi une imprimante 3D avec laquelle tu pourras t'amuser à créer des objets loufoques. Au-delà d'apprendre pleins de nouvelles choses sur des sujets variés(santé, climat...), tu pourras t'épanouir avec tes camarades dans l'organisation d'évènements passionnants. Viens t'éclater avec nous à CERES : la meilleure asso !</p>
+</div>
+{% endblock %}

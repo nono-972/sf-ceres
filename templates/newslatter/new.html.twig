@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Newslatter{% endblock %}
+
+{% block body %}
+    <h1>Create new Newslatter</h1>
+
+    {{ include('newslatter/_form.html.twig') }}
+
+    <a href="{{ path('app_newslatter_index') }}">back to list</a>
+{% endblock %}
